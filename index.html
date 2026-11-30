@@ -24,7 +24,10 @@
 <script>
   const a = document.getElementById('addr'); a.value = hub(); a.placeholder = '192.168.1.50:8770';
   if (!hub()) document.querySelector('p').insertAdjacentHTML('afterend', '<p><b>First set the hub address below.</b></p>');
-  document.getElementById('save').onclick = () => { setHub(a.value); a.value = hub(); };
+  const cur = document.createElement('p'); a.parentNode.appendChild(cur);
+  function showHub() { cur.textContent = hub() ? 'Shares go to http://' + hub() + '/' : 'No hub set yet.'; }
+  showHub();
+  document.getElementById('save').onclick = () => { setHub(a.value); a.value = hub(); showHub(); };
   document.getElementById('open').onclick = e => { e.preventDefault(); if (hub()) location.href = hubUrl('/'); else a.focus(); };
 </script>
 </body></html>

@@ -22,10 +22,10 @@
 <p style="font-size:13px">Your phone must be on the same Wi-Fi as the hub. This page never contacts the hub itself; it only opens the hub's own page.</p>
 <script src="app.js"></script>
 <script>
-  const a = document.getElementById('addr'); a.value = hub(); a.placeholder = '192.168.1.50:8770';
+  const a = document.getElementById('addr'); a.value = hub(); a.placeholder = 'http://192.168.1.50:8770';
   if (!hub()) document.querySelector('p').insertAdjacentHTML('afterend', '<p><b>First set the hub address below.</b></p>');
   const cur = document.createElement('p'); a.parentNode.appendChild(cur);
-  function showHub() { cur.textContent = hub() ? 'Shares go to http://' + hub() + '/' : 'No hub set yet.'; }
+  function showHub() { cur.textContent = hub() ? 'Shares go to ' + hub() + '/' : 'No hub set yet.'; }
   showHub();
   document.getElementById('save').onclick = () => { setHub(a.value); a.value = hub(); showHub(); };
   document.getElementById('open').onclick = e => { e.preventDefault(); if (hub()) location.href = hubUrl('/'); else a.focus(); };

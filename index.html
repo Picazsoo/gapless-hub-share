@@ -14,6 +14,7 @@
 <h1>Gapless hub</h1>
 <p>Install this page as an app (browser menu, "Install app" or "Add to Home screen"). Then in YouTube Music tap Share and pick "Gapless hub": the album or playlist plays on your speaker through the hub.</p>
 <a class="btn" id="open" href="#">Open the hub remote</a>
+<a class="btn" id="signin" href="#" style="background:#26303a;color:#eee">YouTube sign-in</a>
 <div class="row">
   <label for="addr">Hub address on your Wi-Fi</label>
   <input id="addr" inputmode="url" autocomplete="off">
@@ -29,5 +30,7 @@
   showHub();
   document.getElementById('save').onclick = () => { setHub(a.value); a.value = hub(); showHub(); };
   document.getElementById('open').onclick = e => { e.preventDefault(); if (hub()) location.href = hubUrl('/'); else a.focus(); };
+  // the sign-in itself happens on the hub's page (the hub keeps it; this page never sees it)
+  document.getElementById('signin').onclick = e => { e.preventDefault(); if (hub()) location.href = hubUrl('/?signin=1'); else a.focus(); };
 </script>
 </body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gapless hub</title><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#111111">
+<style>
+  body{font:16px system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:24px;max-width:520px}
+  h1{font-size:22px;margin:0 0 12px} p{color:#bbb;line-height:1.4}
+  input{width:100%;box-sizing:border-box;padding:10px;font:inherit;background:#222;color:#eee;border:1px solid #444;border-radius:8px}
+  button,a.btn{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:8px;border:0;background:#8ab4f8;color:#111;font:inherit;text-decoration:none}
+  .row{margin-top:20px}
+</style>
+</head><body>
+<h1>Gapless hub</h1>
+<p>Install this page as an app (browser menu, "Install app" or "Add to Home screen"). Then in YouTube Music tap Share and pick "Gapless hub": the album or playlist plays on your speaker through the hub.</p>
+<a class="btn" id="open" href="#">Open the hub remote</a>
+<div class="row">
+  <label for="addr">Hub address on your Wi-Fi</label>
+  <input id="addr" inputmode="url" autocomplete="off">
+  <button id="save">Save</button>
+</div>
+<p style="font-size:13px">Your phone must be on the same Wi-Fi as the hub. This page never contacts the hub itself; it only opens the hub's own page.</p>
+<script src="app.js"></script>
+<script>
+  const a = document.getElementById('addr'); a.value = hub(); a.placeholder = '192.168.0.42:8770';
+  if (!hub()) document.querySelector('p').insertAdjacentHTML('afterend', '<p><b>First set the hub address below.</b></p>');
+  document.getElementById('save').onclick = () => { setHub(a.value); a.value = hub(); };
+  document.getElementById('open').onclick = e => { e.preventDefault(); if (hub()) location.href = hubUrl('/'); else a.focus(); };
+</script>
+</body></html>

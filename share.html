@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sending to hub…</title><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<style>body{font:16px system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:24px}a{color:#8ab4f8}</style>
+</head><body>
+<p id="msg">Sending to the hub…</p>
+<script src="app.js"></script>
+<script>
+  const link = pickLink(new URLSearchParams(location.search));
+  if (!hub()) {
+    location.replace('./?missing=1');
+  } else if (!link) {
+    document.getElementById('msg').textContent = 'No YouTube Music link found in what was shared.';
+  } else {
+    // The hub page picks up ?share=, posts it to /share and shows now playing.
+    location.replace(hubUrl('/?share=' + encodeURIComponent(link)));
+  }
+</script>
+</body></html>

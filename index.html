@@ -13,6 +13,7 @@
 </head><body>
 <h1>Gapless hub</h1>
 <p>Install this page as an app (browser menu, "Install app" or "Add to Home screen"). Then in YouTube Music tap Share and pick "Gapless hub": the album or playlist plays on your speaker through the hub.</p>
+<button id="install" style="display:none">Install app</button>
 <a class="btn" id="open" href="#">Open the hub remote</a>
 <a class="btn" id="signin" href="#" style="background:#26303a;color:#eee">YouTube sign-in</a>
 <div class="row">
@@ -34,6 +35,11 @@
   const cur = document.createElement('p'); a.parentNode.appendChild(cur);
   function showHub() { cur.textContent = hub() ? 'Shares go to ' + hub() + '/' : 'No hub set yet.'; }
   showHub();
+  // an Install button where the browser offers it (Chrome/Android); elsewhere the browser menu ("Add to Home screen")
+  let deferred = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; document.getElementById('install').style.display = ''; });
+  document.getElementById('install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; document.getElementById('install').style.display = 'none'; };
+  addEventListener('appinstalled', () => { document.getElementById('install').style.display = 'none'; });
   document.getElementById('save').onclick = () => { setHub(a.value); a.value = hub(); showHub(); };
   document.getElementById('open').onclick = e => { e.preventDefault(); if (hub()) location.href = hubUrl('/'); else a.focus(); };
   // the sign-in itself happens on the hub's page (the hub keeps it; this page never sees it)

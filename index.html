@@ -20,8 +20,14 @@
   <input id="addr" inputmode="url" autocomplete="off">
   <button id="save">Save</button>
 </div>
+<p style="font-size:13px">Once installed, the app opens the hub remote straight away. To get back to this page (e.g. to change the address), open <b>…/gapless-hub-share/?setup=1</b> in the browser.</p>
 <p style="font-size:13px">Your phone must be on the same Wi-Fi as the hub. This page never contacts the hub itself; it only opens the hub's own page.</p>
 <script src="app.js"></script>
+<script>
+  // Opened as the installed app (home screen icon): straight to the hub remote. In a normal browser tab this page
+  // stays put, so installing it from here is never interrupted. ?setup=1 keeps it here (to change the address).
+  if (hub() && !/[?&]setup=1/.test(location.search) && (matchMedia('(display-mode: standalone)').matches || navigator.standalone)) location.replace(hubUrl('/'));
+</script>
 <script>
   const a = document.getElementById('addr'); a.value = hub(); a.placeholder = 'http://192.168.1.50:8770';
   if (!hub()) document.querySelector('p').insertAdjacentHTML('afterend', '<p><b>First set the hub address below.</b></p>');
